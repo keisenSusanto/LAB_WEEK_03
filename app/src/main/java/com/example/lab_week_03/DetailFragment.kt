@@ -6,13 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
-
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+import androidx.navigation.findNavController
 
 class DetailFragment : Fragment() {
-    private var param1: String? = null
-    private var param2: String? = null
 
     private val coffeeTitle: TextView?
         get() = view?.findViewById(R.id.coffee_title)
@@ -21,10 +17,6 @@ class DetailFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
     }
 
     override fun onCreateView(
@@ -36,11 +28,17 @@ class DetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         val coffeeId = arguments?.getInt(COFFEE_ID, 0) ?: 0
         setCoffeeData(coffeeId)
+
+        val backButton: View = view.findViewById(R.id.btn_back)
+        backButton.setOnClickListener {
+            it.findNavController().navigate(R.id.coffeeList)
+        }
     }
 
-    fun setCoffeeData(id: Int) {
+    private fun setCoffeeData(id: Int) {
         when (id) {
             R.id.affogato -> {
                 coffeeTitle?.text = getString(R.string.affogato_title)
@@ -54,16 +52,18 @@ class DetailFragment : Fragment() {
                 coffeeTitle?.text = getString(R.string.latte_title)
                 coffeeDesc?.text = getString(R.string.latte_desc)
             }
+            R.id.nutrisari -> {
+                coffeeTitle?.text = getString(R.string.nutrisari_title)
+                coffeeDesc?.text = getString(R.string.nutrisari_desc)
+            }
+            R.id.jus_alpukat -> {
+                coffeeTitle?.text = getString(R.string.jus_alpukat_title)
+                coffeeDesc?.text = getString(R.string.jus_alpukat_desc)
+            }
         }
     }
 
     companion object {
         private const val COFFEE_ID = "COFFEE_ID"
-        fun newInstance(coffeeId: Int) =
-            DetailFragment().apply {
-                arguments = Bundle().apply {
-                    putInt(COFFEE_ID, coffeeId)
-                }
-            }
     }
 }

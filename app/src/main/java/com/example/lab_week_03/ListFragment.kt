@@ -23,7 +23,9 @@ class ListFragment : Fragment() {
         val coffeeList = listOf<View>(
             view.findViewById(R.id.affogato),
             view.findViewById(R.id.americano),
-            view.findViewById(R.id.latte)
+            view.findViewById(R.id.latte),
+            view.findViewById(R.id.nutrisari),
+            view.findViewById(R.id.jus_alpukat)
         )
 
         coffeeList.forEach { coffee ->
